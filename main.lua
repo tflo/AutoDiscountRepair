@@ -5,6 +5,11 @@ local _, A = ...
 local db = A.db
 local L = A.L
 
+local IS_FOREVER, IS_RETAIL do
+	local i = select(4, GetBuildInfo())
+	IS_FOREVER = i >= 16000 and i < 20000
+	IS_RETAIL = i > 100000
+end
 
 -- Blizz
 local format = format
