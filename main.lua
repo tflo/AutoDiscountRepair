@@ -5,12 +5,6 @@ local _, A = ...
 local db = A.db
 local L = A.L
 
-local IS_FOREVER, IS_RETAIL do
-	local i = select(4, GetBuildInfo())
-	IS_FOREVER = i >= 16000 and i < 20000
-	IS_RETAIL = i > 100000
-end
-
 -- Blizz
 local format = format
 local C_TimerAfter = C_Timer.After
@@ -67,7 +61,7 @@ function A.get_guild() -- @ login
 		tries = tries + 1
 		local guild_name, _, _, guild_realm = GetGuildInfo('player')
 		guild_realm = guild_realm or GetNormalizedRealmName()
-		if not guild_name or (not IS_FOREVER and not guild_realm) then
+		if not guild_name or (not A.IS_FOREVER and not guild_realm) then
 			if tries < A.GUILD_RETRY_MAX then
 				addonmessage(format(L.NO_GUILD_INFO, tries), A.CLR_BAD)
 				if db.debugmode then
@@ -89,7 +83,7 @@ function A.get_guild() -- @ login
 			end
 			return
 		end
-		guild = IS_FOREVER and guild_name or guild_name .. '-' .. guild_realm
+		guild = A.IS_FOREVER and guild_name or guild_name .. '-' .. guild_realm
 		if db.debugmode then
 			debugprint(format('Guild set: %s (try %s)', guild, tries))
 		end
@@ -119,7 +113,7 @@ local function roundmoney(amount, precision)
 	return rounded
 end
 
-local repairable_slots = IS_FOREVER and { 1, 3, 5, 6, 7, 8, 9, 10, 16, 17, 18 }
+local repairable_slots = A.IS_FOREVER and { 1, 3, 5, 6, 7, 8, 9, 10, 16, 17, 18 }
 	or { 1, 3, 5, 6, 7, 8, 9, 10, 16, 17 }
 local num_repairable_slots = #repairable_slots
 

@@ -5,6 +5,12 @@ local myname, A = ...
 local myprettyname = C_AddOns.GetAddOnMetadata(myname, "Title")
 local DB_ID = 'DB_8552E721_B117_473D_A2D1_3D0939A5338A'
 
+do
+	local i = select(4, GetBuildInfo())
+	A.IS_FOREVER = i >= 16000 and i < 20000
+	A.IS_RETAIL = i > 100000
+end
+
 -- Blizz
 local format = format
 
