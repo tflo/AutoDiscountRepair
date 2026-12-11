@@ -118,7 +118,8 @@ local function roundmoney(amount, precision)
 	return rounded
 end
 
-local repairable_slots = { 1, 3, 5, 6, 7, 8, 9, 10, 16, 17 }
+local repairable_slots = IS_FOREVER and { 1, 3, 5, 6, 7, 8, 9, 10, 16, 17, 18 }
+	or { 1, 3, 5, 6, 7, 8, 9, 10, 16, 17 }
 local num_repairable_slots = #repairable_slots
 
 local function get_repaircosts_inv()
