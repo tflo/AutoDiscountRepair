@@ -73,6 +73,7 @@ local function good_txt(text) return color_text(text, A.CLR_GOOD) end
 A.key_txt = key_txt
 A.attn_txt = attn_txt
 A.good_txt = good_txt
+A.neutral_txt = neutral_txt
 
 function A.addonmsg(text, color)
 	local color = color or A.CLR_NEUTRAL
@@ -259,6 +260,7 @@ L.HELP_HELP = format('%s or %s : Print this help text.', key_txt('help'), key_tx
 L.HELP_REPAIR = key_txt('repair') .. ' : Auto-repair [toggle; %s (%s)]. Auto-enabled at login.'
 L.HELP_DEBUG = key_txt('dm') .. ' : Debug mode [toggle; %s (%s)]. Enable only when needed.'
 
+L.NA = 'n/a'
 L.BLOCK_SEP = addon_txt(strrep('+', 42))
 
 A.L = L

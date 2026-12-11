@@ -27,6 +27,7 @@ local C_ContainerGetContainerItemDurability = C_Container.GetContainerItemDurabi
 local key_txt = A.key_txt
 local attn_txt = A.attn_txt
 local good_txt = A.good_txt
+local neutral_txt = A.neutral_txt
 
 local addonmsg = A.addonmsg
 local addonmessage = A.addonmessage
@@ -444,12 +445,12 @@ local function slash_cmd(msg)
 			L.HELP_INTRO, -- 3
 			format( -- 4
 				L.HELP_GUILD_PREF,
-				good_txt(db.guilds[guild].guildmoney_preferred),
+				guild and good_txt(db.guilds[guild].guildmoney_preferred) or neutral_txt(L.NA),
 				tostring(A.defaults.default_guildmoney_preferred)
 			),
 			format( -- 5
 				L.HELP_GUILD_ONLY,
-				good_txt(db.guilds[guild].guildmoney_only),
+				guild and good_txt(db.guilds[guild].guildmoney_only) or neutral_txt(L.NA),
 				tostring(A.defaults.default_guildmoney_only)
 			),
 			format( -- 6
