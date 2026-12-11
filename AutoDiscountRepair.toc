@@ -1,6 +1,6 @@
 ## Interface: 120107, 16001
 ## Title: Auto Discount Repair
-## Version: 1.0.10
+## Version: 1.1.0
 ## IconAtlas: Vehicle-HammerGold
 ## Notes: Auto-repairs your gear where it's cheap (faction discount).
 ## Author: Mot (@6mot, @tflo)

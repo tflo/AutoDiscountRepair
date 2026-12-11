@@ -5,6 +5,13 @@ To see all commits, including all alpha changes, [*go here*](https://github.com/
 ## Releases
 
 
+#### 1.1.0 (2026-12-11)
+
+- Don’t punish guild-less players with a nil error when they try to print the Help text. Print “n/a” as settings value for guild repair and guild-only repair instead.
+- Increase the discount percentage check tolerance to `0.1` (was: 0.01), to avoid overly pedantic “we have a calculation mismatch” messages.
+- Forever: Add the missing ranged weapon slot (18), needed for correct repair cost evaluations.
+- Forever: Do not construct a “name-realm” guild name, just use the name. This may need further testing.
+
 #### 1.0.10 (2026-12-02)
 
 - toc: add compatibility flag for 12.1.7.
