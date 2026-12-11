@@ -40,7 +40,8 @@ local function PLAYER_ENTERING_WORLD(is_login, is_reload)
 	-- (sometimes there's a diff for no apparent reason).
 	-- Private, bc it runs only if `chars` key is present in db, to not contaminate the user's db.
 	if db.chars then
-		A.PLAYERNAME = UnitName('player')
+		local name, realm = UnitNameUnmodified 'player'
+		A.PLAYERNAME = A.IS_FOREVER and name .. ' ' .. realm or name
 		db.chars[A.PLAYERNAME] = db.chars[A.PLAYERNAME] or {}
 		db.chars[A.PLAYERNAME].costs_logout = db.chars[A.PLAYERNAME].costs_logout or 111111111
 	end

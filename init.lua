@@ -22,6 +22,10 @@ local format = format
 
 local DB_VERSION_CURRENT = 1
 
+-- The `chars` key is absent here, as its current purpose is only saving calculated repair
+-- costs at logout to compare them to the costs calcualted after login.
+-- So, create it manually in the SV file if you want to observe if the costs differ.
+
 local defaults = {
 	['default_guildmoney_preferred'] = false,
 	['default_guildmoney_only'] = false,
