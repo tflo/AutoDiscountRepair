@@ -67,7 +67,7 @@ function A.get_guild() -- @ login
 		tries = tries + 1
 		local guild_name, _, _, guild_realm = GetGuildInfo('player')
 		guild_realm = guild_realm or GetNormalizedRealmName()
-		if not (guild_name and guild_realm) then
+		if not guild_name or (not IS_FOREVER and not guild_realm) then
 			if tries < A.GUILD_RETRY_MAX then
 				addonmessage(format(L.NO_GUILD_INFO, tries), A.CLR_BAD)
 				if db.debugmode then
@@ -89,7 +89,7 @@ function A.get_guild() -- @ login
 			end
 			return
 		end
-		guild = guild_name .. '-' .. guild_realm
+		guild = IS_FOREVER and guild_name or guild_name .. '-' .. guild_realm
 		if db.debugmode then
 			debugprint(format('Guild set: %s (try %s)', guild, tries))
 		end
