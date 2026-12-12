@@ -5,6 +5,17 @@ To see all commits, including all alpha changes, [*go here*](https://github.com/
 ## Releases
 
 
+#### 1.1.1 (2026-12-12)
+
+- Forever: Do not round to Silver in chat messages. We aren’t as rich as we are in Retail.
+- Forever: Set default Discount threshold to 10%, which seems to be the discount cap in Forever (it remains 20% for Retail). Only affects new installs.
+- Forever: Set default Increased Repair Costs message threshold to 5 Silver (it remains 5 Gold for Retail). Only affects new installs.
+- If you had already loaded the addon in Forever, and want to use the new defaults, you have to set the values manually: 
+    - `/adr 10%` to set the Discount treshold to 10%
+    - `/adr 0.05` to set the Increased Repair Costs threshold to 5 Silver (0.05 Gold). This is only relevant if you have the Increased Repair Costs chat messages enabled (toggle with `/adr costs`).
+    - Alternatively, to get the new defaults, you can logout --> delete ADR’s saved variables file --> log in again.
+- BTW: `/adr help` or `/adr h` shows you all available commands as well as all your current settings (and the defaults in parentheses), also in Forever.
+
 #### 1.1.0 (2026-12-11)
 
 - Don’t punish guild-less players with a nil error when they try to print the Help text. Print “n/a” as settings value for guild repair and guild-only repair instead.
