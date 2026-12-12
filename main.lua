@@ -336,7 +336,7 @@ function A.autorepair()
 					addonmsg(
 						format(
 							L.REPAIR_SUCCESS,
-							GetMoneyString(roundmoney(actual_costs, 'silver'), true),
+							GetMoneyString(roundmoney(actual_costs, A.PRECISION_TOTAL), true),
 							WrapTextInColorCode(
 								nominal_discount .. '%',
 								'ff' .. A.DISCOUNTS[nominal_discount]
@@ -355,9 +355,9 @@ function A.autorepair()
 		addonmsg(
 			format(
 				msg,
-				GetMoneyString(roundmoney(A.stdrepaircosts, 'silver'), true),
+				GetMoneyString(roundmoney(A.stdrepaircosts, A.PRECISION_TOTAL), true),
 				WrapTextInColorCode(nominal_discount .. '%', 'ff' .. A.DISCOUNTS[nominal_discount]),
-				GetMoneyString(roundmoney(actual_costs, 'silver'), true)
+				GetMoneyString(roundmoney(actual_costs, A.PRECISION_TOTAL), true)
 			)
 		)
 	end

@@ -122,7 +122,7 @@ A.REPAIR_COST_UPDATE_DELAY = 1
 A.GUILD_RETRY_DELAY = 20
 A.GUILD_RETRY_MAX = 3
 
-A.PRECISION_TOTAL = 'silver'
+A.PRECISION_TOTAL = A.IS_FOREVER and 'copper' or 'silver'
 A.PRECISION_DIFF = 'copper'
 local INF_NEG = -math.huge
 -- { gold diff >= value, Sound ID }
