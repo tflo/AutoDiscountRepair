@@ -125,14 +125,25 @@ A.GUILD_RETRY_MAX = 3
 A.PRECISION_TOTAL = A.IS_FOREVER and 'copper' or 'silver'
 A.PRECISION_DIFF = 'copper'
 local INF_NEG = -math.huge
+
 -- { gold diff >= value, Sound ID }
-A.SOUNDS_INCREASED_COSTS = {
-	{10, 2174245},
-	{5, 1272544},
-	{1, 1237429},
-	{0, 568056},
-	{INF_NEG, 1451467}, -- costs have decreased
-}
+if A.IS_FOREVER then
+	A.SOUNDS_INCREASED_COSTS = {
+		{0.1, 2174245},
+		{0.05, 1272544},
+		{0.01, 1237429},
+		{0, 568056},
+		{INF_NEG, 1451467}, -- costs have decreased
+	}
+else
+	A.SOUNDS_INCREASED_COSTS = {
+		{10, 2174245},
+		{5, 1272544},
+		{1, 1237429},
+		{0, 568056},
+		{INF_NEG, 1451467}, -- costs have decreased
+	}
+end
 
 A.DISCOUNT_MAX = A.IS_FOREVER and 10 or 20
 A.DISCOUNT_TOLERANCE = 0.1
