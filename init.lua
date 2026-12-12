@@ -134,16 +134,22 @@ A.SOUNDS_INCREASED_COSTS = {
 	{INF_NEG, 1451467}, -- costs have decreased
 }
 
-A.DISCOUNT_MAX = 20
+A.DISCOUNT_MAX = A.IS_FOREVER and 10 or 20
 A.DISCOUNT_TOLERANCE = 0.1
-A.DISCOUNTS = {
-	[0] = 'FF0000',
-	[5] = 'FFA500',
-	[10] = 'FFD700',
-	[15] = '00FFFF',
-	[A.DISCOUNT_MAX] = '00FF00',
-}
-
+if A.IS_FOREVER then
+	A.DISCOUNTS = {
+		[0] = 'FF0000',
+		[A.DISCOUNT_MAX] = '00FF00',
+	}
+else
+	A.DISCOUNTS = {
+		[0] = 'FF0000',
+		[5] = 'FFA500',
+		[10] = 'FFD700',
+		[15] = '00FFFF',
+		[A.DISCOUNT_MAX] = '00FF00',
+	}
+end
 
 --[[===========================================================================
 	Messages
